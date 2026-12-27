@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: ./vaporwave-portfolio
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      HOME: /app/.home
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - ./vaporwave-portfolio:/app
+    command: ["bash", "-c", "npm install && npm run dev -- --hostname 0.0.0.0 -p 3000"]
+    restart: "no"

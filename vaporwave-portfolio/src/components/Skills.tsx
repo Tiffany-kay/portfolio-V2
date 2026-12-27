@@ -1,173 +1,145 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
+import { useEffect, useRef, useState } from 'react';
+import { pulseFlower } from './flowerEvents';
+import { Reveal, SectionHead } from './Shimmer';
 
 const skills = [
-	{ name: 'React', tip: 'Reactive like your ex but way more stable.', level: 'Expert' },
-	{ name: 'TypeScript', tip: 'Structure + Sass.', level: 'Advanced' },
-	{ name: 'TailwindCSS', tip: "I don&apos;t write CSS, I breathe it.", level: 'Expert' },
-	{ name: 'Next.js', tip: 'The React framework that makes sense.', level: 'Advanced' },
-	{ name: 'Node.js', tip: 'Backend sorcery loading...', level: 'Intermediate' },
-	{ name: 'Flask', tip: 'Python-powered potions.', level: 'Advanced' },
-	{ name: 'Django', tip: 'Batteries included, broomstick optional.', level: 'Intermediate' },
-	{ name: 'Framer Motion', tip: 'Making things move like magic.', level: 'Advanced' },
-	{ name: 'Python', tip: 'Snake charming for the digital age.', level: 'Advanced' },
-	{ name: 'Git', tip: 'Time travel for code.', level: 'Expert' },
-	{ name: 'Firebase', tip: 'Cloud magic at its finest.', level: 'Intermediate' },
-	{ name: 'IoT', tip: 'Making everyday objects sentient.', level: 'Intermediate' },
-	{ name: 'AI/ML', tip: 'Teaching machines to think like humans.', level: 'Intermediate' },
-	{ name: 'REST APIs', tip: 'Making services talk to each other.', level: 'Advanced' },
-	{ name: 'GraphQL', tip: 'Query language for your APIs.', level: 'Intermediate' }
+  { name: 'React', tip: 'Reactive like your ex but way more stable.', level: 'Expert' },
+  { name: 'TypeScript', tip: 'Structure + Sass.', level: 'Advanced' },
+  { name: 'TailwindCSS', tip: "I don't write CSS, I breathe it.", level: 'Expert' },
+  { name: 'Next.js', tip: 'The React framework that makes sense.', level: 'Advanced' },
+  { name: 'Node.js', tip: 'Backend sorcery loading...', level: 'Intermediate' },
+  { name: 'Flask', tip: 'Python-powered potions.', level: 'Advanced' },
+  { name: 'Django', tip: 'Batteries included, broomstick optional.', level: 'Intermediate' },
+  { name: 'Framer Motion', tip: 'Making things move like magic.', level: 'Advanced' },
+  { name: 'Python', tip: 'Snake charming for the digital age.', level: 'Advanced' },
+  { name: 'Git', tip: 'Time travel for code.', level: 'Expert' },
+  { name: 'Firebase', tip: 'Cloud magic at its finest.', level: 'Intermediate' },
+  { name: 'IoT', tip: 'Making everyday objects sentient.', level: 'Intermediate' },
+  { name: 'AI/ML', tip: 'Teaching machines to think like humans.', level: 'Intermediate' },
+  { name: 'REST APIs', tip: 'Making services talk to each other.', level: 'Advanced' },
+  { name: 'GraphQL', tip: 'Query language for your APIs.', level: 'Intermediate' },
 ];
 
-const Skills = () => {
-	const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-	const { isDarkMode } = useTheme();
-	return (
-		<section className={`min-h-screen py-2 px-6 relative overflow-hidden transition-all duration-500 ${
-			isDarkMode 
-				? 'bg-gradient-to-br from-green-500/20 via-green-400/15 via-purple-500/25 to-blue-600/20 text-white' 
-				: 'bg-gradient-to-br from-emerald-100/50 via-purple-100/40 to-pink-100/50 text-gray-800'
-		} container`}>
-			{/* Background Effects */}
-			<div className={`absolute inset-0 bg-[radial-gradient(#FF6EC7_1px,transparent_1px)] [background-size:80px_80px] opacity-5 animate-pulse ${
-				!isDarkMode && 'opacity-3'
-			}`}
-			/>
-			
-			<motion.h2
-				className={`text-4xl md:text-5xl font-orbitron text-center mb-4 drop-shadow-lg font-bold transition-colors duration-300 ${
-					isDarkMode ? 'text-pink-400' : 'text-purple-600'
-				}`}
-				initial={{ opacity: 0, y: -40 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				transition={{ duration: 1 }}
-			>
-				Spells I Cast
-			</motion.h2>
-				<motion.p
-				className={`text-center mb-8 font-grotesk italic text-lg transition-colors duration-300 ${
-					isDarkMode ? 'text-cyan-400' : 'text-emerald-600'
-				}`}
-				initial={{ opacity: 0 }}
-				whileInView={{ opacity: 1 }}
-				transition={{ duration: 1, delay: 0.3 }}
-			>
-				&quot;Magic is just technology we don&apos;t understand yet&quot;
-			</motion.p>		
-			<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center max-w-6xl mx-auto">
-				{skills.map((skill, i) => (
-					<motion.div
-						key={skill.name}
-						className="relative group w-full max-w-[200px]"
-						initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						transition={{ duration: 0.6, delay: i * 0.1 }}
-						onHoverStart={() => setHoveredSkill(skill.name)}
-						onHoverEnd={() => setHoveredSkill(null)}
-					>			
-						{/* Skill Cassette Container with Double Borders */}
-						<motion.div
-							className={`rounded-xl p-6 shadow-2xl border-2 transition-all duration-300 relative overflow-visible backdrop-blur-sm w-full h-[160px] flex flex-col items-center justify-center ${
-								isDarkMode
-									? 'bg-gradient-to-br from-purple-900/40 via-pink-900/20 to-black/40 border-pink-400/30 hover:border-pink-400/70'
-									: 'bg-gradient-to-br from-emerald-100/60 via-purple-100/40 to-pink-100/60 border-emerald-400/40 hover:border-emerald-500/80'
-							}`}
-							whileHover={{ 
-								y: -5, 
-								scale: 1.05,
-								boxShadow: [
-									"0 0 0 1px rgba(255, 110, 199, 0.2), 0 0 0 3px rgba(0, 247, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.4)",
-									"0 0 0 2px rgba(255, 110, 199, 0.8), 0 0 0 5px rgba(0, 247, 255, 0.4), 0 0 50px rgba(255, 110, 199, 0.6), 0 8px 32px rgba(0, 0, 0, 0.4)"
-								]
-							}}
-							whileTap={{ scale: 0.95 }}
-							style={{
-								boxShadow: `
-									0 0 0 1px rgba(255, 110, 199, 0.2),
-									0 0 0 3px rgba(0, 247, 255, 0.1),
-									0 8px 32px rgba(0, 0, 0, 0.4)
-								`
-							}}
-						>
-							{/* Enhanced Cassette glow effect */}
-							<div className="absolute inset-0 bg-gradient-to-r from-pink-400/20 via-cyan-400/20 to-purple-400/20 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl blur-sm" />
-							<div className="absolute inset-0 bg-gradient-to-r from-pink-400/10 via-cyan-400/10 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl" />
-								{/* Skill Orb */}
-							<motion.div
-								className="w-20 h-20 bg-gradient-to-br from-cyan-400 via-pink-400 via-purple-400 to-blue-400 text-black font-bold rounded-full flex items-center justify-center text-center shadow-2xl cursor-pointer relative overflow-hidden group-hover:shadow-[0_0_30px_rgba(255,110,199,0.8)] transition-all duration-300 mx-auto"
-								whileHover={{ scale: 1.1, rotate: 5 }}
-								whileTap={{ scale: 0.95 }}
-							>
-								{/* Glow effect */}
-								<div className="absolute inset-0 bg-gradient-to-r from-pink-400/20 to-cyan-400/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-								
-								<span className={`relative z-10 font-orbitron text-center px-1 leading-tight font-bold ${
-									skill.name.length > 8 ? 'text-[10px]' : 'text-xs'
-								}`}>
-									{skill.name}
-								</span>
-							</motion.div>
+const BASE_SPEED = 0.16; // radians per second, negative direction = counter-clockwise, receding
 
-							{/* Skill Name and Level - Same Line */}			
-							<div className="mt-3 text-center relative z-10">
-								<div className={`text-sm font-semibold font-grotesk transition-colors duration-300 ${
-									isDarkMode ? 'text-cyan-400' : 'text-emerald-600'
-								}`}>
-									{skill.name}
-									<span className={`ml-2 text-xs font-medium ${
-										skill.level === 'Expert' ? 'text-green-400' :
-										skill.level === 'Advanced' ? 'text-yellow-400' :
-										'text-blue-400'
-									}`}>
-										({skill.level})
-									</span>
-								</div>
-							</div>
-						</motion.div>			
-						{/* Tooltip with dynamic positioning */}
-						{hoveredSkill === skill.name && (
-							<motion.div
-								className={`absolute left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-pink-500 to-cyan-500 text-black px-4 py-3 rounded-lg text-sm font-vt323 whitespace-nowrap shadow-2xl z-[9999] border-2 border-white/20 min-w-max ${
-									i >= 12 ? '-bottom-24' : '-top-28'
-								}`}
-								initial={{ opacity: 0, scale: 0.8, y: i >= 12 ? -10 : 10 }}
-								animate={{ opacity: 1, scale: 1, y: 0 }}
-								exit={{ opacity: 0, scale: 0.8, y: i >= 12 ? -10 : 10 }}
-								transition={{ duration: 0.3 }}
-								style={{ 
-									pointerEvents: 'none',
-									maxWidth: '280px'
-								}}
-							>
-								<div className="font-bold text-center mb-1">{skill.name}</div>
-								<div className="text-center text-xs">{skill.tip}</div>
-								{/* Dynamic Arrow */}
-								<div className={`absolute left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-transparent ${
-									i >= 12 
-										? 'bottom-full border-b-4 border-b-pink-500' 
-										: 'top-full border-t-4 border-t-pink-500'
-								}`}
-								/>
-							</motion.div>
-						)}
-					</motion.div>
-				))}
-			</div>
+const Orbit = () => {
+  const stage = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLLIElement | null)[]>([]);
+  const state = useRef({ angle: 0, speed: BASE_SPEED, extra: 0, hover: -1, drag: false, lastX: 0, visible: true });
+  const [active, setActive] = useState(-1);
 
-			{/* Floating Elements */}		
-			<motion.div
-				className="absolute top-32 left-16 w-3 h-3 bg-pink-400 rounded-full opacity-60"
-				animate={{ y: [-15, 15, -15], rotate: 360 }}
-				transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-			/>
-			<motion.div
-				className="absolute bottom-40 right-20 w-5 h-5 bg-cyan-400 rounded-full opacity-40"
-				animate={{ y: [20, -20, 20], rotate: -360 }}
-				transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-			/>
-		</section>
-	);
+  useEffect(() => {
+    const st = state.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = skills.length;
+    let raf = 0, last = performance.now(), lastY = window.scrollY;
+
+    const io = new IntersectionObserver(([e]) => { st.visible = e.isIntersecting; }, { rootMargin: '200px' });
+    if (stage.current) io.observe(stage.current);
+
+    const onScroll = () => { const y = window.scrollY; st.extra += (y - lastY) * 0.0012; lastY = y; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (st.visible) {
+        const w = stage.current?.clientWidth ?? 1000;
+        const mobile = w < 640;
+        const rx = Math.min(w * (mobile ? 0.34 : 0.4), 520);
+        const rz = mobile ? 200 : 380;
+        const target = reduce || st.hover >= 0 || st.drag ? 0 : BASE_SPEED;
+        st.speed += (target - st.speed) * Math.min(1, dt * 3.5); // smooth decel / accel
+        st.extra *= Math.pow(0.04, dt);
+        if (!st.drag) st.angle -= (st.speed + st.extra) * dt;
+        for (let i = 0; i < n; i++) {
+          const el = cards.current[i];
+          if (!el) continue;
+          const th = st.angle + (i * Math.PI * 2) / n;
+          const c = Math.cos(th), depth = (c + 1) / 2;
+          const hovered = st.hover === i;
+          let scale = 0.45 + 0.55 * depth, opacity = 0.12 + 0.88 * Math.pow(depth, 1.6);
+          let tz = c * rz;
+          const x = Math.sin(th) * rx;
+          const y = c * 52;
+          let z = Math.round(depth * 50);
+          if (hovered) { scale = Math.max(scale, 0.8) * 1.25; opacity = 1; tz += 140; z = 100; }
+          el.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.zIndex = String(z);
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('scroll', onScroll); };
+  }, []);
+
+  const hover = (i: number) => {
+    const st = state.current;
+    if (st.hover === i) return;
+    st.hover = i; setActive(i);
+    if (i >= 0) pulseFlower({ type: 'hover', direction: i % 2 ? 1 : -1 });
+  };
+  const down = (e: React.PointerEvent) => { const st = state.current; st.drag = true; st.lastX = e.clientX; (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); };
+  const move = (e: React.PointerEvent) => {
+    const st = state.current;
+    if (!st.drag) return;
+    const dx = e.clientX - st.lastX; st.lastX = e.clientX;
+    st.angle += dx * 0.004; st.extra = -dx * 0.05; // release carries the momentum
+  };
+  const up = () => { state.current.drag = false; };
+
+  return (
+    <div
+      ref={stage}
+      className="relative mx-auto h-[420px] w-full cursor-grab select-none active:cursor-grabbing md:h-[520px]"
+      style={{ perspective: 1300, perspectiveOrigin: '50% 20%', touchAction: 'pan-y' }}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      onPointerLeave={() => { up(); hover(-1); }}
+    >
+      <ul className="absolute inset-0 m-0 list-none p-0" style={{ transformStyle: 'preserve-3d' }} aria-label="Skills">
+        {skills.map((skill, i) => (
+          <li
+            key={skill.name}
+            ref={(el) => { cards.current[i] = el; }}
+            tabIndex={0}
+            onPointerEnter={() => hover(i)}
+            onFocus={() => hover(i)}
+            onBlur={() => hover(-1)}
+            className="absolute left-1/2 top-1/2 w-[190px] border p-5 text-left will-change-transform sm:w-[240px]"
+            style={{
+              borderColor: active === i ? 'var(--gold)' : 'var(--line)',
+              background: 'rgba(10,10,10,0.65)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              transition: 'border-color 0.4s',
+              boxShadow: active === i ? 'inset 0 0 0 1px rgba(201,169,110,0.35)' : 'none',
+            }}
+          >
+            <div className="flex items-baseline justify-between">
+              <span className="label-caps">{String(i + 1).padStart(2, '0')}</span>
+              <span className="label-caps">{skill.level}</span>
+            </div>
+            <h3 className="mt-3 font-heading text-2xl sm:text-3xl" style={{ color: active === i ? 'var(--gold)' : 'var(--ink)' }}>{skill.name}</h3>
+            <p className="mt-2 text-sm italic leading-snug" style={{ color: 'var(--muted)' }}>{skill.tip}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 };
+
+const Skills = () => (
+  <section className="section-pad relative overflow-hidden">
+    <div className="wrap">
+      <SectionHead script="the grimoire" title="Spells I Cast" note={'“Magic is just technology we don’t understand yet”'} />
+      <Reveal>
+        <Orbit />
+        <p className="label-caps mt-6 text-center">Drag, scroll or hover &middot; the orbit turns backwards</p>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default Skills;

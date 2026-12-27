@@ -1,5 +1,7 @@
-import { motion } from 'framer-motion';
-import { useTheme } from '@/contexts/ThemeContext';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Reveal, SectionHead } from './Shimmer';
+import { OrbitalRings } from './Ornaments';
 
 const labChallenges = [
 	{
@@ -82,285 +84,77 @@ const labChallenges = [
 	}
 ];
 
-const LabChallenges = () => {
-	const { isDarkMode } = useTheme();
-
-	return (
-		<section
-			className={`min-h-screen py-20 px-6 relative overflow-hidden transition-all duration-500 ${
-				isDarkMode
-					? 'bg-gradient-to-br from-indigo-900/30 via-purple-900/25 to-cyan-900/20 text-white'
-					: 'bg-gradient-to-br from-indigo-50/70 via-purple-50/50 to-cyan-50/60 text-gray-800'
-			} container`}
-		>
-			{/* Background Pattern */}
-			<div
-				className={`absolute inset-0 bg-[radial-gradient(#6366F1_1px,transparent_1px)] [background-size:50px_50px] opacity-10 animate-pulse ${
-					!isDarkMode && 'opacity-5'
-				}`}
-			/>
-
-			<motion.h2
-				className={`text-4xl md:text-5xl font-orbitron text-center mb-4 drop-shadow-lg font-bold transition-colors duration-300 ${
-					isDarkMode ? 'text-indigo-400' : 'text-indigo-600'
-				}`}
-				initial={{ opacity: 0, y: -40 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				transition={{ duration: 1 }}
-			>
-				🏆 Lab Challenges
-			</motion.h2>
-
-			<motion.p
-				className={`text-center mb-12 font-grotesk text-lg ${
-					isDarkMode ? 'text-cyan-300' : 'text-indigo-600'
-				}`}
-				initial={{ opacity: 0, y: 20 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.8, delay: 0.2 }}
-			>
-				Cybersecurity challenges conquered through hands-on learning
-			</motion.p>
-
-			<div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
-				{labChallenges.map((lab, index) => (
-					<motion.div
-						key={lab.title}
-						className={`rounded-xl p-6 shadow-2xl border transition-all duration-300 relative overflow-hidden group backdrop-blur-sm ${
-							isDarkMode
-								? 'bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-cyan-900/30 border-indigo-400/30 hover:border-indigo-400/60'
-								: 'bg-gradient-to-br from-white/90 via-indigo-50/70 to-purple-50/60 border-indigo-300/40 hover:border-indigo-400/70'
-						}`}
-						initial={{ opacity: 0, y: 40 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.6, delay: index * 0.2 }}
-						whileHover={{ y: -5, scale: 1.02 }}
-					>
-						{/* Hover Glow Effect */}
-						<div
-							className={`absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100 ${
-								isDarkMode
-									? 'bg-gradient-to-r from-indigo-400/10 via-purple-400/10 to-cyan-400/10'
-									: 'bg-gradient-to-r from-indigo-400/10 via-purple-400/10 to-cyan-400/10'
-							}`}
-						/>
-
-						{/* Status and Platform Badges */}
-						<div className="flex justify-between items-start mb-4 relative z-10">
-							<span
-								className={`px-3 py-1 text-xs rounded-full font-semibold ${
-									lab.status === 'Completed'
-										? 'bg-green-500 text-white'
-										: 'bg-yellow-500 text-black'
-								}`}
-							>
-								✅ {lab.status}
-							</span>
-							<span
-								className={`px-2 py-1 text-xs rounded-md font-medium border ${
-									isDarkMode
-										? 'bg-indigo-400/20 text-indigo-300 border-indigo-400/40'
-										: 'bg-indigo-100 text-indigo-700 border-indigo-300'
-								}`}
-							>
-								{lab.platform}
-							</span>
-						</div>
-
-						<div className="relative z-10">
-							{/* Title and Difficulty */}
-							<div className="mb-3">
-								<h3
-									className={`text-xl font-bold mb-1 font-orbitron leading-tight transition-colors duration-300 ${
-										isDarkMode ? 'text-indigo-300' : 'text-indigo-700'
-									}`}
-								>
-									{lab.title}
-								</h3>
-								<span
-									className={`text-sm font-medium px-2 py-1 rounded ${
-										lab.difficulty === 'Easy'
-											? 'bg-green-100 text-green-700'
-											: lab.difficulty === 'Medium'
-											? 'bg-yellow-100 text-yellow-700'
-											: lab.difficulty === 'Beginner'
-											? 'bg-blue-100 text-blue-700'
-											: 'bg-red-100 text-red-700'
-									}`}
-								>
-									{lab.difficulty}
-								</span>
-							</div>
-
-							{/* Description */}
-							<p
-								className={`mb-4 font-grotesk text-sm leading-relaxed transition-colors duration-300 ${
-									isDarkMode ? 'text-cyan-300' : 'text-indigo-600'
-								}`}
-							>
-								{lab.description}
-							</p>
-
-							{/* Achievements */}
-							{lab.achievements.points && (
-								<div className="flex gap-4 mb-4 text-xs">
-									<div
-										className={`flex items-center gap-1 ${
-											isDarkMode ? 'text-yellow-300' : 'text-yellow-600'
-										}`}
-									>
-										<span>🏆</span>
-										<span>{lab.achievements.points} pts</span>
-									</div>
-									<div
-										className={`flex items-center gap-1 ${
-											isDarkMode ? 'text-blue-300' : 'text-blue-600'
-										}`}
-									>
-										<span>📋</span>
-										<span>{lab.achievements.tasks} tasks</span>
-									</div>
-									{lab.achievements.streak && (
-										<div
-											className={`flex items-center gap-1 ${
-												isDarkMode ? 'text-orange-300' : 'text-orange-600'
-											}`}
-										>
-											<span>🔥</span>
-											<span>{lab.achievements.streak} streak</span>
-										</div>
-									)}
-								</div>
-							)}
-
-							{/* Tags */}
-							<div className="flex flex-wrap gap-2 mb-4">
-								{lab.tags.map((tag) => (
-									<span
-										key={tag}
-										className={`px-2 py-1 rounded-full text-xs font-medium border transition-colors duration-300 ${
-											isDarkMode
-												? 'bg-purple-400/20 text-purple-300 border-purple-400/40'
-												: 'bg-purple-100 text-purple-700 border-purple-300'
-										}`}
-									>
-										{tag}
-									</span>
-								))}
-							</div>
-
-							{/* Expandable Details */}
-							<details className="group/details">
-								<summary
-									className={`cursor-pointer font-medium text-sm mb-2 transition-colors duration-300 ${
-										isDarkMode ? 'text-indigo-300 hover:text-indigo-200' : 'text-indigo-600 hover:text-indigo-800'
-									}`}
-								>
-									📖 View Details
-								</summary>
-								<div className="mt-3 space-y-3 text-xs">
-									{/* Problem Statement */}
-									<div>
-										<h4
-											className={`font-semibold mb-1 ${
-												isDarkMode ? 'text-cyan-300' : 'text-cyan-700'
-											}`}
-										>
-											Problem Statement:
-										</h4>
-										<p
-											className={`${
-												isDarkMode ? 'text-gray-300' : 'text-gray-600'
-											}`}
-										>
-											{lab.problemStatement}
-										</p>
-									</div>
-
-									{/* Tools Used */}
-									<div>
-										<h4
-											className={`font-semibold mb-1 ${
-												isDarkMode ? 'text-cyan-300' : 'text-cyan-700'
-											}`}
-										>
-											Tools Used:
-										</h4>
-										<div className="flex flex-wrap gap-1">
-											{lab.toolsUsed.map((tool) => (
-												<span
-													key={tool}
-													className={`px-2 py-0.5 rounded text-xs ${
-														isDarkMode
-															? 'bg-gray-700 text-gray-300'
-															: 'bg-gray-200 text-gray-700'
-													}`}
-												>
-													{tool}
-												</span>
-											))}
-										</div>
-									</div>
-
-									{/* Key Lessons */}
-									<div>
-										<h4
-											className={`font-semibold mb-1 ${
-												isDarkMode ? 'text-cyan-300' : 'text-cyan-700'
-											}`}
-										>
-											Key Lessons:
-										</h4>
-										<ul
-											className={`list-disc list-inside space-y-1 ${
-												isDarkMode ? 'text-gray-300' : 'text-gray-600'
-											}`}
-										>
-											{lab.keyLessons.map((lesson, i) => (
-												<li key={i} className="text-xs">
-													{lesson}
-												</li>
-											))}
-										</ul>
-									</div>
-								</div>
-							</details>
-						</div>
-					</motion.div>
-				))}
-			</div>
-
-			{/* Call to Action */}
-			<motion.div
-				className="text-center mt-16"
-				initial={{ opacity: 0, y: 30 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.8, delay: 0.5 }}
-			>
-				<p
-					className={`font-vt323 text-lg mb-4 ${
-						isDarkMode ? 'text-purple-300' : 'text-purple-600'
-					}`}
-				>
-					&quot;Learning through breaking things... ethically. 🔐&quot;
-				</p>
-				<motion.a
-					href="https://tryhackme.com/p/Tiffany-kay"
-					target="_blank"
-					rel="noopener noreferrer"
-					className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
-						isDarkMode
-							? 'bg-indigo-500 hover:bg-indigo-400 text-white border border-indigo-400'
-							: 'bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-500'
-					}`}
-					whileHover={{ scale: 1.05 }}
-					whileTap={{ scale: 0.95 }}
-				>
-					🎯 View My TryHackMe Profile
-				</motion.a>
-			</motion.div>
-		</section>
-	);
+const LabRow = ({ lab, index }: { lab: (typeof labChallenges)[number]; index: number }) => {
+  const [open, setOpen] = useState(index === 0);
+  return (
+    <div className="border-b" style={{ borderColor: 'var(--line)' }}>
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="group flex w-full items-center gap-5 py-7 text-left">
+        <span className="label-caps w-8">{String(index + 1).padStart(2, '0')}</span>
+        <span className="flex-1">
+          <span className="block font-heading text-3xl transition-colors group-hover:text-[var(--gold)] md:text-4xl">{lab.title}</span>
+          <span className="label-caps mt-2 block">{lab.platform} &middot; {lab.difficulty} &middot; {lab.status}</span>
+        </span>
+        <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
+          <span className="absolute left-0 top-1/2 h-px w-4 bg-current" />
+          <span className={`absolute left-1/2 top-0 h-4 w-px bg-current transition-transform duration-300 ${open ? 'scale-y-0' : ''}`} />
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4 }} className="overflow-hidden">
+            <div className="grid gap-8 pb-10 pl-0 md:grid-cols-3 md:pl-[3.25rem]">
+              <div className="md:col-span-3 max-w-2xl">
+                <p>{lab.description}</p>
+                <p className="mt-3" style={{ color: 'var(--muted)' }}>{lab.problemStatement}</p>
+              </div>
+              <div>
+                <div className="label-script mb-2">approach</div>
+                <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+                  {lab.approach.map((a) => <li key={a} className="border-l pl-3" style={{ borderColor: 'var(--line)' }}>{a}</li>)}
+                </ul>
+              </div>
+              <div>
+                <div className="label-script mb-2">key lessons</div>
+                <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+                  {lab.keyLessons.map((a) => <li key={a} className="border-l pl-3" style={{ borderColor: 'var(--line)' }}>{a}</li>)}
+                </ul>
+              </div>
+              <div>
+                <div className="label-script mb-2">tools &amp; marks</div>
+                <div className="flex flex-wrap gap-2">
+                  {lab.toolsUsed.map((t) => <span key={t} className="chip">{t}</span>)}
+                  {lab.tags.map((t) => <span key={t} className="chip" style={{ color: 'var(--sage)', borderColor: 'var(--sage)' }}>{t}</span>)}
+                </div>
+                <p className="label-caps mt-5">
+                  {lab.achievements.tasks} tasks
+                  {lab.achievements.points ? ` · ${lab.achievements.points} pts` : ''}
+                  {lab.achievements.streak ? ` · ${lab.achievements.streak} streak` : ''}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 };
+
+const LabChallenges = () => (
+  <section className="section-pad relative overflow-hidden">
+    <OrbitalRings className="spin-slower pointer-events-none absolute -left-48 top-20 h-[520px] w-[520px] opacity-20" />
+    <div className="wrap relative">
+      <SectionHead script="trials by fire" title="Lab Challenges" note="Cybersecurity challenges conquered through hands-on learning" />
+      <Reveal>
+        <div className="border-t" style={{ borderColor: 'var(--line)' }}>
+          {labChallenges.map((lab, i) => <LabRow key={lab.title} lab={lab} index={i} />)}
+        </div>
+      </Reveal>
+      <Reveal className="mt-14 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+        <p className="font-heading text-3xl italic">&ldquo;Learning through breaking things... ethically.&rdquo;</p>
+        <a href="https://tryhackme.com/p/Tiffany-kay" target="_blank" rel="noopener noreferrer" className="btn btn-solid glint">View My TryHackMe Profile</a>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default LabChallenges;

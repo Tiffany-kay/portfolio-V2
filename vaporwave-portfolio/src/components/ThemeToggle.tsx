@@ -1,57 +1,28 @@
-import { motion } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 
 const ThemeToggle = () => {
   const { isDarkMode, toggleTheme } = useTheme();
-
   return (
-    <motion.button
+    <button
       onClick={toggleTheme}
-      className={`relative p-3 rounded-full border-2 transition-all duration-300 ${
-        isDarkMode 
-          ? 'border-cyan-400/50 bg-black/20 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-400/10' 
-          : 'border-purple-400/50 bg-white/20 text-purple-600 hover:border-purple-400 hover:bg-purple-400/10'
-      } backdrop-blur-sm`}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
       aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+      className="relative flex h-8 w-8 items-center justify-center opacity-80 transition-opacity hover:opacity-100"
+      style={{ color: 'inherit' }}
     >
-      <motion.div
-        initial={false}
-        animate={{ rotate: isDarkMode ? 0 : 180 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-        className="flex items-center justify-center w-6 h-6"
-      >
+      <svg viewBox="0 0 24 24" className="stroke-art h-[18px] w-[18px]" aria-hidden="true">
         {isDarkMode ? (
-          // Moon icon for dark mode
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            className="relative"
-          >
-            🌙
-          </motion.div>
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5Z" />
         ) : (
-          // Sun icon for light mode  
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            className="relative"
-          >
-            ☀️
-          </motion.div>
+          <g>
+            <circle cx="12" cy="12" r="4" />
+            {Array.from({ length: 8 }).map((_, i) => {
+              const a = (i * Math.PI) / 4;
+              return <line key={i} x1={+(12 + Math.cos(a) * 7).toFixed(2)} y1={+(12 + Math.sin(a) * 7).toFixed(2)} x2={+(12 + Math.cos(a) * 10).toFixed(2)} y2={+(12 + Math.sin(a) * 10).toFixed(2)} />;
+            })}
+          </g>
         )}
-      </motion.div>
-      
-      {/* Glow effect */}
-      <div className={`absolute inset-0 rounded-full blur-md transition-opacity duration-300 ${
-        isDarkMode 
-          ? 'bg-cyan-400/20 opacity-0 group-hover:opacity-50' 
-          : 'bg-purple-400/20 opacity-0 group-hover:opacity-50'
-      }`} />
-    </motion.button>
+      </svg>
+    </button>
   );
 };
 
